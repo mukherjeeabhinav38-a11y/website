@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <h2 class="logo">QUANTITIVE EXPLORES</h2>
+
+    <style>
+        /* menu button */
+        
+        .menu-btn {
+            margin-left: 20px;
+        }
+        /* sliding menu */
+        
+        .side-menu {
+            position: fixed;
+            top: 0;
+            left: -250px;
+            width: 250px;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            transition: 0.4s;
+            z-index: 1000;
+        }
+        
+        .side-menu h3 {
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        .side-menu ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 30px;
+        }
+        
+        .side-menu li {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .side-menu li:hover {
+            background: #a020f0;
+        }
+        /* 3D animated purple background */
+        
+        body {
+            margin: 0;
+            font-family: Arial;
+            color: white;
+            background: linear-gradient(-45deg, #4b0082, #8a2be2, #6a0dad, #c77dff);
+            background-size: 400% 400%;
+            animation: bg 12s ease infinite;
+        }
+        
+        @keyframes bg {
+            0% {
+                background-position: 0% 50%
+            }
+            50% {
+                background-position: 100% 50%
+            }
+            100% {
+                background-position: 0% 50%
+            }
+        }
+        /* Navbar */
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+        }
+        
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        nav a:hover {
+            color: #c77dff;
+        }
+        /* Hero */
+        
+        .hero {
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 45px;
+            font-weight: bold;
+            text-shadow: 0 0 20px #c77dff;
+        }
+        /* Container */
+        
+        .container {
+            padding: 40px;
+        }
+        /* Travel cards */
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .card {
+            overflow: hidden;
+            border-radius: 15px;
+            transition: 0.4s;
+            position: relative;
+        }
+        
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+        /* hover effect */
+        
+        .card:hover img {
+            transform: scale(1.2);
+            filter: brightness(1.2);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(199, 125, 255, 0.6);
+        }
+        /* Glass login form */
+        
+        .form-section {
+            margin-top: 40px;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+        /* inputs */
+        
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+        }
+        /* Neon buttons */
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            background: #a020f0;
+            color: white;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 0 10px #a020f0, 0 0 20px #a020f0;
+            transition: 0.3s;
+        }
+        
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px #c77dff, 0 0 40px #c77dff, 0 0 60px #c77dff;
+        }
+        /* profile preview */
+        
+        .profile-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: none;
+            margin-top: 10px;
+            object-fit: cover;
+        }
+        /* footer */
+        
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            /* menu button */
+            .menu-btn {
+                margin-left: 20px;
+            }
+            /* sliding menu */
+            .side-menu {
+                position: fixed;
+                top: 0;
+                left: -250px;
+                width: 250px;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                backdrop-filter: blur(10px);
+                padding: 20px;
+                transition: 0.4s;
+                z-index: 1000;
+            }
+            .side-menu h3 {
+                margin-top: 40px;
+                text-align: center;
+            }
+            .side-menu ul {
+                list-style: none;
+                padding: 0;
+                margin-top: 30px;
+            }
+            .side-menu li {
+                padding: 15px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+                cursor: pointer;
+                transition: 0.3s;
+            }
+            .side-menu li:hover {
+                background: #a020f0;
+            }
+            .logo {
+                font-size: 24px;
+                font-weight: bold;
+                letter-spacing: 2px;
+                color: #ffffff;
+                text-shadow: 0 0 5px #c77dff, 0 0 10px #c77dff, 0 0 20px #a020f0, 0 0 40px #a020f0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <button class="menu-btn" onclick="toggleMenu()">Travel Methods ☰</button>
+        <div id="travelMenu" class="side-menu">
+
+            <h3>Travel Methods</h3>
+
+            <ul>
+                <li>✈ Flight</li>
+                <li>🚆 Train</li>
+                <li>🚌 Bus</li>
+                <li>🚗 Car</li>
+                <li>🚢 Cruise</li>
+                <li>🏍 Bike Trip</li>
+            </ul>
+
+        </div>
+        <h2>Travel Explorer</h2>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Destinations</a>
+            <a href="#">Gallery</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <div>
+            <div style="font-size:45px;">Explore The World 🌍</div>
+            <div style="font-size:18px;margin-top:10px;">by QUANTITIVE EXPLORES</div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <h2>Popular Destinations</h2>
+
+        <div class="gallery">
+
+            <div class="card">
+                <img src="C:\Users\COMPUTER2\Pictures\Saved Pictures\download (5).jfif">
+            </div>
+
+            <div class="card">
+                <img src="C:\Users\COMPUTER2\Pictures\Saved Pictures\download (3).jfif">
+            </div>
+
+            <div class="card">
+                <img src="C:\Users\COMPUTER2\Pictures\Saved Pictures\images (1).jfif">
+            </div>
+
+            <div class="card">
+                <img src="C:\Users\COMPUTER2\Pictures\Saved Pictures\img.jfif">
+            </div>
+
+        </div>
+
+        <div class="form-section">
+
+            <h3>Traveler Login</h3>
+
+            <label>Email</label>
+            <input type="email" id="email" placeholder="Enter email">
+
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="Enter phone number">
+
+            <label>Upload Profile Picture</label>
+            <input type="file" id="profilePic" accept="image/*">
+
+            <img id="preview" class="profile-preview">
+
+            <button onclick="signin()">Sign In</button>
+            <button onclick="submitForm()">Submit</button>
+
+            <p id="message"></p>
+
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 Travel Explorer | Discover Amazing Places
+    </footer>
+
+    <script>
+        const profileInput = document.getElementById("profilePic")
+        const preview = document.getElementById("preview")
+
+        profileInput.addEventListener("change", function() {
+            const file = this.files[0]
+
+            if (file) {
+                preview.style.display = "block"
+                preview.src = URL.createObjectURL(file)
+            }
+        })
+
+        function signin() {
+            document.getElementById("message").innerText = "Signing in..."
+        }
+
+        function submitForm() {
+
+            let email = document.getElementById("email").value
+            let phone = document.getElementById("phone").value
+
+            if (email == "" || phone == "") {
+                document.getElementById("message").innerText = "Please fill all fields"
+                return
+            }
+
+            if (phone.length < 10) {
+                document.getElementById("message").innerText = "Enter valid phone number"
+                return
+            }
+
+            document.getElementById("message").innerText = "Form Submitted Successfully!"
+        }
+
+        function toggleMenu() {
+            const menu = document.getElementById("travelMenu");
+            menu.classList.toggle("open");
+        }
+    </script>
+
+</body>
+
+</html>
